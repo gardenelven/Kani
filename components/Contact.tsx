@@ -3,8 +3,7 @@ import Scramble from "@/components/Scramble";
 
 // Closing section in the Locomotive manner: link columns over hairlines, then a giant
 // typographic sign-off with symbols set into the words.
-// TODO: replace hello@example.com with the real contact address (used twice below).
-const EMAIL = "hello@example.com";
+const EMAIL = "gardenelven@gmail.com";
 
 const menu = [
   ["Vision", "#vision"],
@@ -14,7 +13,6 @@ const menu = [
   ["Shell", "#shell"],
   ["Process", "#process"],
 ];
-const colophon = ["Set in Red Hat Mono and Inter", "Photographs from Unsplash", "Built with Next.js", "Field notes, vol. 01"];
 
 function Column({ title, children, className = "", list = "" }: { title: string; children: React.ReactNode; className?: string; list?: string }) {
   return (
@@ -50,8 +48,11 @@ export default function Contact() {
           <li><a href={`mailto:${EMAIL}`} className="hover:underline"><Scramble text="Start a conversation" /></a></li>
           <li><a href="#top" className="hover:underline"><Scramble text="Back to top ↑" /></a></li>
         </Column>
-        <Column title="Colophon" className="md:col-span-3">
-          {colophon.map((c) => <li key={c} className="text-black/60">{c}</li>)}
+        <Column title="Write" className="md:col-span-3">
+          <li><a href={`mailto:${EMAIL}`} className="break-all hover:underline">{EMAIL}</a></li>
+          <li className="pt-2 text-base leading-snug text-black/60">
+            For partners, labs, and anyone building a body that needs a mind.
+          </li>
         </Column>
       </div>
 
@@ -67,6 +68,7 @@ export default function Contact() {
 
       <footer className="label mt-8 flex justify-between border-t border-black pt-5 text-black/50">
         <span>A mind for every machine</span>
+        <span className="hidden md:inline">Photographs from Unsplash</span>
         <span>© K.A.N.I</span>
       </footer>
     </section>

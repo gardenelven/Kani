@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-head);
+  --font-sans: var(--font-body);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #fff;
+  color: #000;
+  font-family: var(--font-body), sans-serif;
+}
+
+/* Sections that rise up from the bottom as they scroll in.
+   shortcut: scroll-driven animation, browsers without it (Firefox today) just show the section, fine as-is. */
+@supports (animation-timeline: view()) {
+  .rise-in {
+    animation: rise-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 90%;
+  }
+}
+@keyframes rise-in {
+  from { transform: translateY(160px); opacity: 0.2; }
+  to { transform: none; opacity: 1; }
+}
+/* Hero "Scroll" line: drops and bounces back */
+.scroll-line { animation: scroll-bounce 1.6s cubic-bezier(.5,0,.5,1) infinite; }
+@keyframes scroll-bounce {
+  0%, 100% { transform: translateY(0); }
+  45% { transform: translateY(8px); }
+  60% { transform: translateY(3px); }
+  72% { transform: translateY(6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rise-in, .scroll-line { animation: none; }
+}
+
+/* Small uppercase labels, Colossal style */
+.label {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-145 -28 1300 1300">
+  <!-- K.A.N.I mark: a K whose arms close into an N. Traced from the reference sketch. -->
+  <rect x="-145" y="-28" width="1300" height="1300" rx="220" fill="#000"/>
+  <g fill="none" stroke="#fff" stroke-width="80" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M85 60 V1150"/>
+    <path d="M85 720 L925 85 L900 1185 L360 510" stroke-linecap="butt"/>
+  </g>
+</svg>
